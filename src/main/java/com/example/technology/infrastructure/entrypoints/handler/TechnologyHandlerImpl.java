@@ -14,6 +14,9 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 
+import static com.example.technology.infrastructure.entrypoints.util.InfrastructureConstants.IDS_PARAM;
+import static com.example.technology.infrastructure.entrypoints.util.InfrastructureConstants.IDS_SEPARATOR;
+
 
 @Component
 @AllArgsConstructor
@@ -38,13 +41,13 @@ public class TechnologyHandlerImpl {
     }
 
     public Mono<ServerResponse> findTechnologiesByIds(ServerRequest request) {
-        String idsParam = request.queryParam("ids").orElse("");
+        String idsParam = request.queryParam(IDS_PARAM).orElse("");
 
         if (idsParam.isBlank()) {
             return ServerResponse.ok().bodyValue(List.of());
         }
 
-        List<UUID> ids = Arrays.stream(idsParam.split(","))
+        List<UUID> ids = Arrays.stream(idsParam.split(IDS_SEPARATOR))
                 .map(String::trim)
                 .filter(value -> !value.isBlank())
                 .map(UUID::fromString)

@@ -7,6 +7,9 @@ import lombok.Setter;
 
 import java.util.UUID;
 
+import static com.example.technology.infrastructure.entrypoints.util.InfrastructureConstants.DESCRIPTION_MAX_LENGTH;
+import static com.example.technology.infrastructure.entrypoints.util.InfrastructureConstants.NAME_MAX_LENGTH;
+
 @Getter
 @Setter
 public class TechnologyDTO {
@@ -14,10 +17,10 @@ public class TechnologyDTO {
     private UUID id;
 
     @NotBlank
-    @Size(max = 50)
+    @Size(max = NAME_MAX_LENGTH)
     private String name;
 
     @NotBlank
-    @Size(max = 90)
+    @Size(max = DESCRIPTION_MAX_LENGTH)
     private String description;
 }

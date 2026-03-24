@@ -39,24 +39,6 @@ public class RouterRest {
                                     @ApiResponse(responseCode = "400", description = "Invalid request")
                             }
                     )
-            ),
-            @RouterOperation(
-                    path = "/api/v1/technologies",
-                    method = org.springframework.web.bind.annotation.RequestMethod.GET,
-                    beanClass = TechnologyHandlerImpl.class,
-                    beanMethod = "findTechnologiesByIds",
-                    operation = @Operation(
-                            operationId = "findTechnologiesByIds",
-                            summary = "Find technologies by ids",
-                            parameters = {
-                                    @Parameter(name = "ids", in = ParameterIn.QUERY,
-                                            description = "Comma-separated UUID list",
-                                            example = "3fa85f64-5717-4562-b3fc-2c963f66afa6,123e4567-e89b-12d3-a456-426614174000")
-                            },
-                            responses = {
-                                    @ApiResponse(responseCode = "200", description = "Technologies found")
-                            }
-                    )
             )
     })
     public RouterFunction<ServerResponse> routerFunction(TechnologyHandlerImpl handler) {

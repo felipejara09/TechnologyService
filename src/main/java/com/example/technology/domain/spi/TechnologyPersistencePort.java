@@ -11,4 +11,7 @@ public interface TechnologyPersistencePort {
     Mono<Boolean> existsByName(String name);
     Mono<Technology> save (Technology technology);
     Flux<Technology> findByIds(List<UUID> ids);
+
+    Mono<Boolean> existsById(UUID technologyId);
+    Mono<Void> deleteById(UUID technologyId);
 }

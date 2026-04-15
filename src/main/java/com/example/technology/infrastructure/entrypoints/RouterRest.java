@@ -3,8 +3,6 @@ package com.example.technology.infrastructure.entrypoints;
 import com.example.technology.infrastructure.entrypoints.dto.TechnologyDTO;
 import com.example.technology.infrastructure.entrypoints.handler.TechnologyHandlerImpl;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.Parameter;
-import io.swagger.v3.oas.annotations.enums.ParameterIn;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -45,6 +43,7 @@ public class RouterRest {
         return route()
                 .POST("/api/v1/technologies", handler::registerTechnology)
                 .GET("/api/v1/technologies", handler::findTechnologiesByIds)
+                .DELETE("/api/v1/technologies/{id}", handler::deleteTechnology)
                 .build();
     }
 }

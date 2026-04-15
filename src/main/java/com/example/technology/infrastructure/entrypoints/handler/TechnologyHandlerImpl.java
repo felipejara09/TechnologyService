@@ -60,4 +60,11 @@ public class TechnologyHandlerImpl {
                         TechnologyDTO.class
                 );
     }
+
+    public Mono<ServerResponse> deleteTechnology(ServerRequest request) {
+        UUID technologyId = UUID.fromString(request.pathVariable("id"));
+
+        return technologyServicePort.deleteTechnology(technologyId)
+                .then(ServerResponse.noContent().build());
+    }
 }

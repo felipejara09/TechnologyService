@@ -36,4 +36,15 @@ public class TechnologyPersistenceAdapter implements TechnologyPersistencePort {
                 .map(mapper::toDomain);
     }
 
+
+    @Override
+    public Mono<Boolean> existsById(UUID technologyId) {
+        return repository.existsById(technologyId);
+    }
+
+    @Override
+    public Mono<Void> deleteById(UUID technologyId) {
+        return repository.deleteById(technologyId);
+    }
+
 }

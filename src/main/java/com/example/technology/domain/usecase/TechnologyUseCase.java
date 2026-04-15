@@ -35,7 +35,15 @@ public class TechnologyUseCase implements TechnologyServicePort {
         return persistencePort.findByIds(ids);
     }
 
-
+    @Override
+    public Mono<Void> deleteTechnology(UUID technologyId) {
+        return persistencePort.existsById(technologyId)
+                .flatMap(exists ->
+                        Boolean.TRUE.equals(exists)
+                                ? persistencePort.deleteById(technologyId)
+                                : Mono.error(new BusinessException(TechnicalMessage.TECHNOLOGY_NOT_FOUND))
+                );
+    }
 
     private Mono<Technology> validateAndSave(Technology technology) {
         return persistencePort.existsByName(technology.name())

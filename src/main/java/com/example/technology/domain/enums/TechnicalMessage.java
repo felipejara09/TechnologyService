@@ -22,7 +22,8 @@ public enum TechnicalMessage {
     TECHNOLOGY_DESCRIPTION_REQUIRED("400-2", "Technology description is required", "description"),
     TECHNOLOGY_NAME_TOO_LONG("400-3", "Technology name must not exceed 50 characters", "name"),
     TECHNOLOGY_DESCRIPTION_TOO_LONG("400-4", "Technology description must not exceed 90 characters", "description"),
-    TECHNOLOGY_ALREADY_EXISTS("400-5", "Technology already exists", "name");
+    TECHNOLOGY_ALREADY_EXISTS("400-5", "Technology already exists", "name"),
+    TECHNOLOGY_NOT_FOUND("404-1", "Technology not found", "id");
     private final String code;
     private final String message;
     private final String param;

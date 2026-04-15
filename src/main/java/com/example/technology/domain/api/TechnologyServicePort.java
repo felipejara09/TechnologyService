@@ -11,4 +11,5 @@ public interface TechnologyServicePort {
 
     Mono<Technology> registerTechnology(String name, String description);
     Flux<Technology> findTechnologiesByIds(List<UUID> ids);
+    Mono<Void> deleteTechnology(UUID technologyId);
 }
